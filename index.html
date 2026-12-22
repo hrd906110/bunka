@@ -1944,213 +1944,221 @@ JyAmJiBzdGF0ZS5hY3RpdmVTbGlkZUlkeCA+IDApIHsgc3RhdGUuYWN0aXZlU2xpZGVJZHgtLTsgcmVu
 </script>
 <script>
 function decodeChapterHtml(id) {
-const el = document.getElementById('data-' + id);
-if (!el) return '';
-const b64 = (el.textContent || '').replace(/\s+/g, '');
-if (!b64) return '';
-const bin = atob(b64);
-const bytes = new Uint8Array(bin.length);
-for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-return new TextDecoder('utf-8').decode(bytes);
+  var el = document.getElementById('data-' + id);
+  if (!el) return '';
+  var b64 = (el.textContent || '').replace(/\s+/g, '');
+  if (!b64) return '';
+  var bin = atob(b64);
+  var bytes = new Uint8Array(bin.length);
+  for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new TextDecoder('utf-8').decode(bytes);
 }
-const CHAPTERS = [
-{
-id: 'kodai',
-num: '01',
-title: '古代〜院政期の文化',
-subtitle: '飛鳥・白鳳・天平・弘仁貞観・国風・院政期',
-desc: '飛鳥の北魏様から天平の国際色、最澄vs空海、国風文学、浄土教・絵巻まで6つの時代を網羅。',
-storageKey: 'kodai_inseiki_bunka_v1',
-qaTotal: 72,
-stats: ['時代別まとめ', '対比・識別', '時代仕分け 42', '一問一答 72', '4択 32', '正誤 16'],
-accent: 'amber',
-grad: 'from-amber-500 to-orange-600',
-border: 'hover:border-amber-400',
-badgeBg: 'bg-amber-100 text-amber-800',
-barColor: 'bg-amber-500',
-btnClass: 'bg-amber-600 hover:bg-amber-700',
-activeNav: 'bg-amber-500 text-white'
-},
-{
-id: 'chusei',
-num: '02',
-title: '鎌倉〜室町（中世）の文化',
-subtitle: '鎌倉・南北朝・北山・東山',
-desc: '鎌倉新仏教6宗派、運慶・快慶、歴史書・連歌、北山vs東山の対比に加えて5分野の縦軸まとめを搭載。',
-storageKey: 'kamakura_muromachi_bunka_v1',
-qaTotal: 75,
-stats: ['時代別まとめ', '縦軸まとめ', '対比・識別', '時代仕分け 36', '一問一答 75', '4択 32', '正誤 16'],
-accent: 'emerald',
-grad: 'from-emerald-500 to-teal-600',
-border: 'hover:border-emerald-400',
-badgeBg: 'bg-emerald-100 text-emerald-800',
-barColor: 'bg-emerald-500',
-btnClass: 'bg-emerald-600 hover:bg-emerald-700',
-activeNav: 'bg-emerald-500 text-white'
-},
-{
-id: 'kinsei',
-num: '03',
-title: '桃山〜江戸（近世）の文化',
-subtitle: '桃山・南蛮・寛永・元禄・宝暦天明・化政・幕末',
-desc: '儒学・国学・蘭学・経世論の系譜、絵画・浮世絵・工芸、町人文学・歌舞伎と藩校・幕末三神道まで整理。',
-storageKey: 'kinsei_edo_bunka_v1',
-qaTotal: 80,
-stats: ['時代別まとめ', '縦軸まとめ', '対比・識別', '時代仕分け 40', '一問一答 80', '4択 32', '正誤 16'],
-accent: 'indigo',
-grad: 'from-indigo-500 to-violet-600',
-border: 'hover:border-indigo-400',
-badgeBg: 'bg-indigo-100 text-indigo-800',
-barColor: 'bg-indigo-500',
-btnClass: 'bg-indigo-600 hover:bg-indigo-700',
-activeNav: 'bg-indigo-500 text-white'
-},
-{
-id: 'kindai',
-num: '04',
-title: '明治〜現代（近現代）の文化',
-subtitle: '文明開化・明治・大正・戦時下・占領期〜高度成長',
-desc: '啓蒙思想・教育法令・科学者・文学流派・大衆文化から高度成長まで収録。S（必須）/ A（私大）ランク付。',
-storageKey: 'kindai_gendai_bunka_v1',
-qaTotal: 80,
-stats: ['S/Aランク付', '時代別', '縦軸まとめ', '対比・識別', '時代仕分け 40', '一問一答 80', '4択 32', '正誤 16'],
-accent: 'rose',
-grad: 'from-rose-500 to-pink-600',
-border: 'hover:border-rose-400',
-badgeBg: 'bg-rose-100 text-rose-800',
-barColor: 'bg-rose-500',
-btnClass: 'bg-rose-600 hover:bg-rose-700',
-activeNav: 'bg-rose-500 text-white'
-}
+
+var CHAPTERS = [
+  {
+    id: 'kodai',
+    num: '01',
+    title: '古代〜院政期の文化',
+    subtitle: '飛鳥・白鳳・天平・弘仁貞観・国風・院政期',
+    desc: '飛鳥の北魏様から天平の国際色、最澄vs空海、国風文学、浄土教・絵巻まで6つの時代を網羅。',
+    storageKey: 'kodai_inseiki_bunka_v1',
+    qaTotal: 72,
+    stats: ['時代別まとめ', '対比・識別', '時代仕分け 42', '一問一答 72', '4択 32', '正誤 16'],
+    grad: 'from-amber-500 to-orange-600',
+    border: 'hover:border-amber-400',
+    badgeBg: 'bg-amber-100 text-amber-800',
+    barColor: 'bg-amber-500',
+    btnClass: 'bg-amber-600 hover:bg-amber-700',
+    activeNav: 'bg-amber-500 text-white'
+  },
+  {
+    id: 'chusei',
+    num: '02',
+    title: '鎌倉〜室町（中世）の文化',
+    subtitle: '鎌倉・南北朝・北山・東山',
+    desc: '鎌倉新仏教6宗派、運慶・快慶、歴史書・連歌、北山vs東山の対比に加えて5分野の縦軸まとめを搭載。',
+    storageKey: 'kamakura_muromachi_bunka_v1',
+    qaTotal: 75,
+    stats: ['時代別まとめ', '縦軸まとめ', '対比・識別', '時代仕分け 36', '一問一答 75', '4択 32', '正誤 16'],
+    grad: 'from-emerald-500 to-teal-600',
+    border: 'hover:border-emerald-400',
+    badgeBg: 'bg-emerald-100 text-emerald-800',
+    barColor: 'bg-emerald-500',
+    btnClass: 'bg-emerald-600 hover:bg-emerald-700',
+    activeNav: 'bg-emerald-500 text-white'
+  },
+  {
+    id: 'kinsei',
+    num: '03',
+    title: '桃山〜江戸（近世）の文化',
+    subtitle: '桃山・南蛮・寛永・元禄・宝暦天明・化政・幕末',
+    desc: '儒学・国学・蘭学・経世論の系譜、絵画・浮世絵・工芸、町人文学・歌舞伎と藩校・幕末三神道まで整理。',
+    storageKey: 'kinsei_edo_bunka_v1',
+    qaTotal: 80,
+    stats: ['時代別まとめ', '縦軸まとめ', '対比・識別', '時代仕分け 40', '一問一答 80', '4択 32', '正誤 16'],
+    grad: 'from-indigo-500 to-violet-600',
+    border: 'hover:border-indigo-400',
+    badgeBg: 'bg-indigo-100 text-indigo-800',
+    barColor: 'bg-indigo-500',
+    btnClass: 'bg-indigo-600 hover:bg-indigo-700',
+    activeNav: 'bg-indigo-500 text-white'
+  },
+  {
+    id: 'kindai',
+    num: '04',
+    title: '明治〜現代（近現代）の文化',
+    subtitle: '文明開化・明治・大正・戦時下・占領期〜高度成長',
+    desc: '啓蒙思想・教育法令・科学者・文学流派・大衆文化から高度成長まで収録。S（必須）/ A（私大）ランク付。',
+    storageKey: 'kindai_gendai_bunka_v1',
+    qaTotal: 80,
+    stats: ['S/Aランク付', '時代別', '縦軸まとめ', '対比・識別', '時代仕分け 40', '一問一答 80', '4択 32', '正誤 16'],
+    grad: 'from-rose-500 to-pink-600',
+    border: 'hover:border-rose-400',
+    badgeBg: 'bg-rose-100 text-rose-800',
+    barColor: 'bg-rose-500',
+    btnClass: 'bg-rose-600 hover:bg-rose-700',
+    activeNav: 'bg-rose-500 text-white'
+  }
 ];
-let activeView = 'home';
-const loadedFrames = new Set();
+
+var activeView = 'home';
+var loadedFrames = {};
+
 function readProgress(storageKey) {
-try {
-const raw = localStorage.getItem(storageKey);
-if (!raw) return { mastered: 0, xp: 0 };
-const parsed = JSON.parse(raw);
-return {
-mastered: Array.isArray(parsed.qaMastered) ? parsed.qaMastered.length : 0,
-xp: typeof parsed.xp === 'number' ? parsed.xp : 0
-};
-} catch (e) {
-return { mastered: 0, xp: 0 };
+  try {
+    var raw = localStorage.getItem(storageKey);
+    if (!raw) return { mastered: 0, xp: 0 };
+    var parsed = JSON.parse(raw);
+    return {
+      mastered: Array.isArray(parsed.qaMastered) ? parsed.qaMastered.length : 0,
+      xp: typeof parsed.xp === 'number' ? parsed.xp : 0
+    };
+  } catch (e) {
+    return { mastered: 0, xp: 0 };
+  }
 }
-}
+
 function updateNavPills() {
-document.querySelectorAll('.nav-pill').forEach(btn => {
-const id = btn.dataset.open;
-btn.className = 'nav-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-extrabold transition cursor-pointer whitespace-nowrap ';
-if (id === activeView) {
-if (id === 'home') {
-btn.className += 'bg-white text-slate-900 shadow-xs';
-} else {
-const ch = CHAPTERS.find(c => c.id === id);
-btn.className += (ch ? ch.activeNav : 'bg-white text-slate-900') + ' shadow-xs';
+  var pills = document.querySelectorAll('.nav-pill');
+  for (var i = 0; i < pills.length; i++) {
+    var btn = pills[i];
+    var id = btn.getAttribute('data-open');
+    var cls = 'nav-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-extrabold transition cursor-pointer whitespace-nowrap ';
+    if (id === activeView) {
+      if (id === 'home') {
+        cls += 'bg-white text-slate-900 shadow-xs';
+      } else {
+        var found = CHAPTERS.filter(function(c) { return c.id === id; })[0];
+        cls += (found ? found.activeNav : 'bg-white text-slate-900') + ' shadow-xs';
+      }
+    } else {
+      cls += 'bg-slate-800 text-slate-200 hover:bg-slate-700 hover:text-white';
+    }
+    btn.className = cls;
+  }
 }
-} else {
-btn.className += 'bg-slate-800 text-slate-200 hover:bg-slate-700 hover:text-white';
-}
-});
-}
+
 function renderHomeCards() {
-const grid = document.getElementById('chapter-grid');
-let totalMastered = 0;
-let totalQa = 0;
-let totalXp = 0;
-grid.innerHTML = CHAPTERS.map(ch => {
-const prog = readProgress(ch.storageKey);
-totalMastered += Math.min(prog.mastered, ch.qaTotal);
-totalQa += ch.qaTotal;
-totalXp += prog.xp;
-const pct = Math.min(100, Math.round((prog.mastered / ch.qaTotal) * 100));
-const hasFrame = loadedFrames.has(ch.id);
-return `
-<article data-open-card="${ch.id}" class="card-lift bg-white rounded-2xl border-2 border-slate-200 ￼
-&lt;div class=&quot;h-1.5 w-full bg-gradient-to-r ${ch.grad}&quot;&gt;&lt;/div&gt;
-￼
-￼
-￼
-&lt;span class=&quot;inline-flex items-center justify-center w-9 h-9 rounded-xl bg-gradient-to-br ${ch.grad} text-white text-sm font-black shadow-xs&quot;&gt;${ch.num}&lt;/span&gt;
-￼
-&lt;h3 class=&quot;text-base sm:text-lg font-black text-slate-900 leading-snug&quot;&gt;${ch.title}&lt;/h3&gt;
-￼{ch.subtitle}</div>
-</div>
-</div>
-<span class="shrink-0 px-2 py-0.5 rounded-full text-[11px] font-black ${ch.badgeBg}">⚡ ${prog.xp} XP</span>
-</div>
-<p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${ch.desc}</p>
-<div class="flex flex-wrap gap-1.5">
-${ch.stats.map(s => ⁠&lt;span class=&quot;px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[11px] font-bold&quot;&gt;${s}&lt;/span&gt;⁠).join('')}
-</div>
-<div class="mt-auto pt-2 space-y-2.5">
-<div class="space-y-1">
-<div class="flex items-center justify-between text-[11px] font-bold text-slate-500">
-<span>一問一答 進捗</span>
-<span class="text-slate-800">${prog.mastered} / {ch.qaTotal} 問（{pct}%）</span>
-</div>
-<div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
-<div class="h-full ￼{pct}%"></div>
-</div>
-</div>
-<div class="flex items-center justify-between pt-1">
-<span class="text-[11px] font-bold text-slate-400">${hasFrame ? '● 開いた状態を保持中' : 'タップして学習スタート'}</span>
-<span class="inline-flex items-center gap-1 px-4 py-1.5 rounded-xl text-white text-xs font-extrabold ${ch.btnClass} transition">
-このページを開く →
-</span>
-</div>
-</div>
-</div>
-</article>
-`;
-}).join('');
-const totalPct = totalQa > 0 ? Math.round((totalMastered / totalQa) * 100) : 0;
-document.getElementById('total-mastered').textContent = String(totalMastered);
-document.getElementById('total-pct').textContent = ⁠${totalPct}%⁠;
-document.getElementById('total-xp-badge').textContent = ⁠⚡ ${totalXp} XP⁠;
-document.getElementById('total-progress-bar').style.width = ⁠${totalPct}%⁠;
+  var grid = document.getElementById('chapter-grid');
+  var totalMastered = 0;
+  var totalQa = 0;
+  var totalXp = 0;
+  var html = '';
+
+  for (var i = 0; i < CHAPTERS.length; i++) {
+    var ch = CHAPTERS[i];
+    var prog = readProgress(ch.storageKey);
+    totalMastered += Math.min(prog.mastered, ch.qaTotal);
+    totalQa += ch.qaTotal;
+    totalXp += prog.xp;
+    var pct = Math.min(100, Math.round((prog.mastered / ch.qaTotal) * 100));
+    var hasFrame = !!loadedFrames[ch.id];
+
+    var statsHtml = '';
+    for (var j = 0; j < ch.stats.length; j++) {
+      statsHtml += '<span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[11px] font-bold">' + ch.stats[j] + '</span>';
+    }
+
+    html += '<article data-open-card="' + ch.id + '" class="card-lift bg-white rounded-2xl border-2 border-slate-200 ' + ch.border + ' overflow-hidden flex flex-col cursor-pointer">'
+      + '<div class="h-1.5 w-full bg-gradient-to-r ' + ch.grad + '"></div>'
+      + '<div class="p-5 flex-1 flex flex-col gap-3.5">'
+      + '<div class="flex items-start justify-between gap-2">'
+      + '<div class="flex items-center gap-2.5">'
+      + '<span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-gradient-to-br ' + ch.grad + ' text-white text-sm font-black shadow-xs">' + ch.num + '</span>'
+      + '<div>'
+      + '<h3 class="text-base sm:text-lg font-black text-slate-900 leading-snug">' + ch.title + '</h3>'
+      + '<div class="text-[11px] font-bold text-slate-500 mt-0.5">' + ch.subtitle + '</div>'
+      + '</div></div>'
+      + '<span class="shrink-0 px-2 py-0.5 rounded-full text-[11px] font-black ' + ch.badgeBg + '">⚡ ' + prog.xp + ' XP</span>'
+      + '</div>'
+      + '<p class="text-xs sm:text-sm text-slate-600 leading-relaxed">' + ch.desc + '</p>'
+      + '<div class="flex flex-wrap gap-1.5">' + statsHtml + '</div>'
+      + '<div class="mt-auto pt-2 space-y-2.5">'
+      + '<div class="space-y-1">'
+      + '<div class="flex items-center justify-between text-[11px] font-bold text-slate-500">'
+      + '<span>一問一答 進捗</span>'
+      + '<span class="text-slate-800">' + prog.mastered + ' / ' + ch.qaTotal + ' 問（' + pct + '%）</span>'
+      + '</div>'
+      + '<div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">'
+      + '<div class="h-full ' + ch.barColor + ' transition-all duration-300" style="width:' + pct + '%"></div>'
+      + '</div></div>'
+      + '<div class="flex items-center justify-between pt-1">'
+      + '<span class="text-[11px] font-bold text-slate-400">' + (hasFrame ? '● 開いた状態を保持中' : 'タップして学習スタート') + '</span>'
+      + '<span class="inline-flex items-center gap-1 px-4 py-1.5 rounded-xl text-white text-xs font-extrabold ' + ch.btnClass + ' transition">このページを開く →</span>'
+      + '</div></div></div></article>';
+  }
+
+  grid.innerHTML = html;
+  var totalPct = totalQa > 0 ? Math.round((totalMastered / totalQa) * 100) : 0;
+  document.getElementById('total-mastered').textContent = String(totalMastered);
+  document.getElementById('total-pct').textContent = totalPct + '%';
+  document.getElementById('total-xp-badge').textContent = '⚡ ' + totalXp + ' XP';
+  document.getElementById('total-progress-bar').style.width = totalPct + '%';
 }
+
 function ensureFrame(id) {
-if (loadedFrames.has(id)) return document.getElementById(⁠frame-${id}⁠);
-const container = document.getElementById('viewer-container');
-const iframe = document.createElement('iframe');
-iframe.id = ⁠frame-${id}⁠;
-iframe.className = 'chapter-frame';
-iframe.title = (CHAPTERS.find(c => c.id === id) || {}).title || id;
-iframe.srcdoc = decodeChapterHtml(id);
-container.appendChild(iframe);
-loadedFrames.add(id);
-return iframe;
+  if (loadedFrames[id]) return document.getElementById('frame-' + id);
+  var ch = CHAPTERS.filter(function(c) { return c.id === id; })[0];
+  var iframe = document.createElement('iframe');
+  iframe.id = 'frame-' + id;
+  iframe.className = 'chapter-frame';
+  iframe.title = ch ? ch.title : id;
+  iframe.srcdoc = decodeChapterHtml(id);
+  document.getElementById('viewer-container').appendChild(iframe);
+  loadedFrames[id] = true;
+  return iframe;
 }
+
 function navigateTo(id) {
-activeView = id;
-const homeView = document.getElementById('home-view');
-const viewer = document.getElementById('viewer-container');
-if (id === 'home') {
-viewer.classList.add('hidden');
-homeView.classList.remove('hidden');
-renderHomeCards();
-window.scrollTo({ top: 0, behavior: 'auto' });
-} else {
-homeView.classList.add('hidden');
-viewer.classList.remove('hidden');
-document.querySelectorAll('.chapter-frame').forEach(f => f.classList.remove('active'));
-const frame = ensureFrame(id);
-if (frame) frame.classList.add('active');
+  activeView = id;
+  var homeView = document.getElementById('home-view');
+  var viewer = document.getElementById('viewer-container');
+  if (id === 'home') {
+    viewer.classList.add('hidden');
+    homeView.classList.remove('hidden');
+    renderHomeCards();
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  } else {
+    homeView.classList.add('hidden');
+    viewer.classList.remove('hidden');
+    var frames = document.querySelectorAll('.chapter-frame');
+    for (var i = 0; i < frames.length; i++) frames[i].classList.remove('active');
+    var frame = ensureFrame(id);
+    if (frame) frame.classList.add('active');
+  }
+  updateNavPills();
 }
-updateNavPills();
+
+document.getElementById('btn-home').addEventListener('click', function() { navigateTo('home'); });
+var navPills = document.querySelectorAll('.nav-pill');
+for (var k = 0; k < navPills.length; k++) {
+  navPills[k].addEventListener('click', function() { navigateTo(this.getAttribute('data-open')); });
 }
-// Event listeners
-document.getElementById('btn-home').addEventListener('click', () => navigateTo('home'));
-document.querySelectorAll('.nav-pill').forEach(btn => {
-btn.addEventListener('click', () => navigateTo(btn.dataset.open));
+document.getElementById('chapter-grid').addEventListener('click', function(e) {
+  var card = e.target.closest('[data-open-card]');
+  if (card) navigateTo(card.getAttribute('data-open-card'));
 });
-document.getElementById('chapter-grid').addEventListener('click', (e) => {
-const card = e.target.closest('[data-open-card]');
-if (card) navigateTo(card.dataset.openCard);
-});
-// Initial render
+
 renderHomeCards();
 updateNavPills();
 </script>
